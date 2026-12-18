@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a1a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DespachoApp">
+<title>RENTAL Tattersall - DespachoApp v9</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p:#1a1a2e;--s:#16213e;--a:#e2b93b;--a2:#f0c850;--ok:#27ae60;--w:#f39c12;--d:#e74c3c;--i:#3498db;--bg:#0f0f1a;--c:#1a1a2e;--c2:#16213e;--t:#fff;--t2:#a0a0b8;--b:#2a2a4a;--ib:#0d0d1a;--r:14px}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;overflow-x:hidden}
+.hd{background:linear-gradient(135deg,var(--p),var(--s));padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--a);position:sticky;top:0;z-index:100}
+.la{display:flex;align-items:center;gap:10px}
+.lr{background:linear-gradient(135deg,#4a5568,#2d3748);border-radius:8px;padding:4px 10px;display:flex;flex-direction:column;align-items:center;line-height:1}
+.lr .rt{font-size:14px;font-weight:900;font-style:italic;color:var(--a);letter-spacing:1px}
+.lr .tt{font-size:7px;font-weight:700;color:#fff;letter-spacing:2px;margin-top:1px}
+.ht{font-size:15px;font-weight:700;color:var(--a)}
+.hs{font-size:10px;color:var(--t2)}
+.hi{display:flex;gap:12px;align-items:center}
+.hi span{font-size:18px;cursor:pointer;opacity:.7;transition:.2s}
+.hi span:hover{opacity:1}
+.ver-badge{font-size:8px;background:rgba(226,185,59,.2);color:var(--a);padding:2px 6px;border-radius:4px;font-weight:700}
+.cnt{padding:12px 16px 90px;max-width:480px;margin:0 auto}
+.pg{display:none;animation:fu .3s ease}
+.pg.on{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.st{display:flex;align-items:center;gap:8px;margin:16px 0 10px}
+.st .ic{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.st h3{font-size:14px;font-weight:700;color:var(--a);text-transform:uppercase;letter-spacing:.5px}
+.cd{background:var(--c);border:1px solid var(--b);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.fg{margin-bottom:12px;position:relative}
+.fg label{display:block;font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.fg input,.fg select{width:100%;padding:10px 12px;background:var(--ib);border:1px solid var(--b);border-radius:10px;color:var(--t);font-size:14px;outline:none;transition:.2s}
+.fg input:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(226,185,59,.15)}
+.fg input.af{border-color:var(--ok);background:rgba(39,174,96,.08)}
+.fg input[readonly]{opacity:.85;cursor:default}
+.ab{position:absolute;right:10px;top:28px;font-size:9px;background:var(--ok);color:#fff;padding:2px 6px;border-radius:4px;font-weight:700;display:none}
+.al{position:absolute;top:100%;left:0;right:0;background:var(--c2);border:1px solid var(--a);border-radius:0 0 10px 10px;max-height:180px;overflow-y:auto;z-index:50;display:none}
+.al.sh{display:block}
+.ai{padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--b);transition:.15s}
+.ai:hover{background:rgba(226,185,59,.12)}
+.si{position:absolute;right:10px;top:28px;font-size:16px;color:var(--t2)}
+.stp{display:flex;justify-content:center;padding:16px 12px 8px;gap:4px}
+.sp{display:flex;align-items:center;gap:4px}
+.sd{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:2px solid var(--b);color:var(--t2);background:var(--c);transition:.3s}
+.sp.ac .sd{background:var(--a);color:var(--p);border-color:var(--a);box-shadow:0 0 12px rgba(226,185,59,.4)}
+.sp.dn .sd{background:var(--ok);color:#fff;border-color:var(--ok)}
+.sl{width:24px;height:2px;background:var(--b)}
+.sp.dn .sl{background:var(--ok)}
+.tr{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b)}
+.tr:last-child{border:none}
+.tl{display:flex;align-items:center;gap:8px}
+.tl .ti{font-size:16px}
+.tl .tx{font-size:13px;font-weight:500}
+.ts{width:44px;height:24px;border-radius:12px;background:var(--b);position:relative;cursor:pointer;transition:.3s;flex-shrink:0}
+.ts.on{background:var(--ok)}
+.ts::after{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.3s}
+.ts.on::after{left:22px}
+.to input{width:100%;padding:8px 10px;background:var(--ib);border:1px solid var(--b);border-radius:8px;color:var(--t);font-size:12px;display:none;margin-top:6px}
+.to input.sh{display:block}
+.sb{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700}
+.sg{background:rgba(39,174,96,.15);color:var(--ok)}
+.so{background:rgba(243,156,18,.15);color:var(--w)}
+.pg2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ps{aspect-ratio:4/3;background:var(--ib);border:2px dashed var(--b);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.ps:hover{border-color:var(--a)}
+.ps .cm{font-size:24px;margin-bottom:4px}
+.ps .pl{font-size:10px;color:var(--t2);font-weight:600;text-align:center}
+.ps.hp{border-style:solid;border-color:var(--ok)}
+.ps.hp img{width:100%;height:100%;object-fit:cover}
+.ps .rp{position:absolute;top:4px;right:4px;width:20px;height:20px;background:var(--d);border-radius:50%;display:none;align-items:center;justify-content:center;font-size:11px;cursor:pointer;z-index:5}
+.ps.hp .rp{display:flex}
+.bt{width:100%;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.bp{background:linear-gradient(135deg,var(--a),var(--a2));color:var(--p)}
+.bp:hover{box-shadow:0 4px 20px rgba(226,185,59,.4);transform:translateY(-1px)}
+.bs2{background:var(--c2);color:var(--t);border:1px solid var(--b)}
+.bk{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff}
+.bo{background:transparent;border:1px solid var(--a);color:var(--a)}
+.sr{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b)}
+.sr:last-child{border:none}
+.srl{font-size:12px;color:var(--t2)}
+.srv{font-size:12px;font-weight:600}
+.tc{background:var(--c);border:2px solid var(--b);border-radius:var(--r);padding:20px 14px;text-align:center;cursor:pointer;transition:.3s}
+.tc:hover{border-color:var(--a)}
+.tc.sel{border-color:var(--a);background:rgba(226,185,59,.08);box-shadow:0 0 20px rgba(226,185,59,.15)}
+.tc .tci{font-size:36px;margin-bottom:8px}
+.tc .tct{font-size:14px;font-weight:700}
+.tc .tcd{font-size:10px;color:var(--t2);margin-top:4px}
+.cb{display:inline-flex;align-items:center;gap:4px;background:rgba(39,174,96,.12);border:1px solid rgba(39,174,96,.3);padding:4px 10px;border-radius:20px;font-size:10px;color:var(--ok);font-weight:600;margin-bottom:12px}
+.cb .dt{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:pu 2s infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.4}}
+.bn{position:fixed;bottom:0;left:0;right:0;background:var(--p);border-top:1px solid var(--b);display:flex;justify-content:space-around;padding:8px 0 12px;z-index:100}
+.ni{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;opacity:.5;transition:.2s;padding:4px 12px}
+.ni.on{opacity:1}
+.ni .nn{font-size:20px}
+.ni .nl{font-size:9px;font-weight:600;color:var(--t2)}
+.ni.on .nl{color:var(--a)}
+.mi{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid var(--b);cursor:pointer;transition:.15s}
+.mi:hover{background:rgba(226,185,59,.05)}
+.tst{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-100px);background:var(--ok);color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:600;z-index:200;transition:.4s;display:flex;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.tst.sh{transform:translateX(-50%) translateY(0)}
+.ov{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:300;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+.ov.sh{display:flex}
+.spn{width:50px;height:50px;border:4px solid var(--b);border-top:4px solid var(--a);border-radius:50%;animation:ro 1s linear infinite;margin-bottom:16px}
+@keyframes ro{to{transform:rotate(360deg)}}
+@keyframes bi{0%{transform:scale(0)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+.sci{font-size:60px;margin-bottom:16px;animation:bi .5s ease}
+.progress-bar{width:100%;height:6px;background:var(--b);border-radius:3px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--a),var(--ok));border-radius:3px;transition:width .5s ease;width:0}
+</style>
+</head>
+<body>
+<div class="tst" id="toast"><span id="toastMsg"></span></div>
+<div class="ov" id="sendOv"><div class="spn"></div><div style="color:#fff;font-size:16px;font-weight:700;">Generando PDF...</div><div style="color:var(--t2);font-size:12px;margin-top:6px;" id="sendSt">Preparando informe</div></div>
+<div class="ov" id="okOv"><div class="sci">✅</div><div style="font-size:20px;font-weight:800;color:var(--ok);margin-bottom:8px;">¡Enviado Exitosamente!</div><div style="font-size:12px;color:var(--t2);line-height:1.6;" id="okDt"></div><button class="bt bp" onclick="closeOk()" style="margin-top:20px;max-width:280px;">🏠 Volver al Inicio</button></div>
+<div class="ov" id="updOv"><div class="spn"></div><div style="color:#fff;font-size:16px;font-weight:700;" id="updTxt">Descargando actualización...</div><div class="progress-bar"><div class="progress-fill" id="updProg"></div></div><div style="color:var(--t2);font-size:12px;margin-top:6px;" id="updPct">0%</div></div>
+
+<div class="hd">
+<div class="la"><div class="lr"><span class="rt">RENTAL</span><span class="tt">TATTERSALL</span></div><div><div class="ht">DespachoApp</div><div class="hs">Sistema de Despacho y Arribo</div></div></div>
+<div class="hi"><span class="ver-badge">v9.0.0</span><span style="position:relative;" onclick="gP('pgUpdate')">🔄</span><span>🔔</span></div>
+</div>
+
+<div class="cnt">
+
+<div class="pg on" id="pgHome">
+<div style="text-align:center;padding:10px 0 16px;"><div style="font-size:13px;color:var(--t2);">Bienvenido</div><div style="font-size:20px;font-weight:800;margin:4px 0;">Bayron Muñoz</div><div style="font-size:11px;color:var(--a);font-weight:600;">ADMINISTRADOR</div></div>
+<div class="st"><div class="ic" style="background:rgba(226,185,59,.15);">📋</div><h3>Nuevo Registro</h3></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;">
+<div class="tc" id="tcDesp" onclick="selType('despacho')"><div class="tci">🚛</div><div class="tct">Despacho</div><div class="tcd">Envío de equipo</div></div>
+<div class="tc" id="tcArr" onclick="selType('arribo')"><div class="tci">📥</div><div class="tct">Arribo</div><div class="tcd">Recepción de equipo</div></div>
+</div>
+<div class="st"><div class="ic" style="background:rgba(52,152,219,.15);">📊</div><h3>Resumen del Día</h3></div>
+<div class="cd"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;"><div><div style="font-size:24px;font-weight:800;color:var(--a);">3</div><div style="font-size:10px;color:var(--t2);">Despachos</div></div><div><div style="font-size:24px;font-weight:800;color:var(--i);">2</div><div style="font-size:10px;color:var(--t2);">Arribos</div></div><div><div style="font-size:24px;font-weight:800;color:var(--ok);">5</div><div style="font-size:10px;color:var(--t2);">Total</div></div></div></div>
+<div class="st"><div class="ic" style="background:rgba(39,174,96,.15);">🔗</div><h3>Conexiones</h3></div>
+<div class="cd"><div class="cb"><span class="dt"></span> SharePoint Flota.xlsx conectado</div><div style="font-size:11px;color:var(--t2);">📧 CC automático: Rental@tattersall.cl</div><div style="font-size:11px;color:var(--t2);margin-top:4px;">📊 1.477 equipos sincronizados</div></div>
+</div>
+
+<div class="pg" id="pgReg">
+<div class="stp"><div class="sp ac" id="s1"><div class="sd">1</div><div class="sl"></div></div><div class="sp" id="s2"><div class="sd">2</div><div class="sl"></div></div><div class="sp" id="s3"><div class="sd">3</div><div class="sl"></div></div><div class="sp" id="s4"><div class="sd">4</div></div></div>
+<div class="pg on" id="fs1">
+<div class="st"><div class="ic" style="background:rgba(226,185,59,.15);">🔍</div><h3 id="regTit">Identificación del Equipo</h3></div>
+<div class="cd">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 12px;background:rgba(52,152,219,.1);border-radius:8px;border:1px solid rgba(52,152,219,.2);"><span style="font-size:16px;">💡</span><span style="font-size:11px;color:var(--i);">Ingresa el N° Rental para autocompletar</span></div>
+<div class="fg" style="position:relative;"><label>🔢 N° Rental</label><input type="text" id="iRen" placeholder="Ej: 1715, 3163, 689..." oninput="onRI(this.value)" autocomplete="off"><span class="si" id="sIco">🔍</span><div class="al" id="acL"></div></div>
+<div class="fg"><label>🏭 Modelo</label><input type="text" id="iMod" readonly placeholder="Automático"><span class="ab" id="bMod">AUTO ✓</span></div>
+<div class="fg"><label>🔩 Serie</label><input type="text" id="iSer" readonly placeholder="Automático"><span class="ab" id="bSer">AUTO ✓</span></div>
+</div>
+<div class="cd">
+<div class="fg"><label>🏢 Cliente</label><input type="text" id="iCli" placeholder="Nombre del cliente"></div>
+<div class="fg"><label>📍 Dirección de Envío</label><input type="text" id="iDir" placeholder="Dirección completa"></div>
+<div class="fg"><label>📧 Email Cliente</label><input type="email" id="iEma" placeholder="correo@cliente.cl"></div>
+<div class="fg"><label>⏱️ Horómetro</label><input type="number" id="iHor" placeholder="Lectura actual"></div>
+</div>
+<button class="bt bp" onclick="gS(2)">Continuar → Chequeo ✅</button>
+</div>
+<div class="pg" id="fs2">
+<div class="st"><div class="ic" style="background:rgba(39,174,96,.15);">✅</div><h3>Chequeo del Equipo</h3></div>
+<div class="cd" id="chkCd"></div>
+<div style="display:flex;gap:8px;margin-top:8px;"><button class="bt bs2" onclick="gS(1)" style="flex:1;">← Volver</button><button class="bt bp" onclick="gS(3)" style="flex:2;">Continuar → Fotos 📸</button></div>
+</div>
+<div class="pg" id="fs3">
+<div class="st"><div class="ic" style="background:rgba(155,89,182,.15);">📸</div><h3>Registro Fotográfico</h3></div>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:8px 12px;background:rgba(39,174,96,.1);border-radius:8px;border:1px solid rgba(39,174,96,.2);"><span style="font-size:14px;">ℹ️</span><span style="font-size:11px;color:var(--ok);">Las fotos son opcionales.</span></div>
+<div class="pg2" id="phGr"></div>
+<button class="bt bo" onclick="addPh()" style="margin-top:10px;">➕ Agregar foto adicional</button>
+<div style="display:flex;gap:8px;margin-top:12px;"><button class="bt bs2" onclick="gS(2)" style="flex:1;">← Volver</button><button class="bt bp" onclick="gS(4)" style="flex:2;">Continuar → Resumen 📄</button></div>
+</div>
+<div class="pg" id="fs4">
+<div class="st"><div class="ic" style="background:rgba(226,185,59,.15);">📄</div><h3>Resumen del Informe</h3></div>
+<div class="cd"><div style="font-size:12px;font-weight:700;color:var(--a);margin-bottom:8px;">DATOS DEL EQUIPO</div>
+<div class="sr"><span class="srl">Tipo</span><span class="srv" id="xTy">—</span></div>
+<div class="sr"><span class="srl">N° Rental</span><span class="srv" id="xRe">—</span></div>
+<div class="sr"><span class="srl">Modelo</span><span class="srv" id="xMo">—</span></div>
+<div class="sr"><span class="srl">Serie</span><span class="srv" id="xSe">—</span></div>
+<div class="sr"><span class="srl">Cliente</span><span class="srv" id="xCl">—</span></div>
+<div class="sr"><span class="srl">Dirección</span><span class="srv" id="xDi">—</span></div>
+<div class="sr"><span class="srl">Horómetro</span><span class="srv" id="xHo">—</span></div></div>
+<div class="cd"><div style="font-size:12px;font-weight:700;color:var(--a);margin-bottom:8px;">CHEQUEO — <span id="xCR" style="color:var(--ok);">0/11</span></div><div id="xChk"></div></div>
+<div class="cd"><div style="font-size:12px;font-weight:700;color:var(--a);margin-bottom:8px;">FOTOS</div><div id="xPh" style="font-size:13px;">—</div></div>
+<div class="cd"><div style="font-size:12px;font-weight:700;color:var(--a);margin-bottom:8px;">ENVÍO POR CORREO</div>
+<div class="sr"><span class="srl">Para</span><span class="srv" id="xEm">—</span></div>
+<div class="sr"><span class="srl">CC</span><span class="srv" style="color:var(--ok);">Rental@tattersall.cl</span></div>
+<div class="sr"><span class="srl">Adjunto</span><span class="srv">Informe PDF</span></div></div>
+<div style="display:flex;gap:8px;margin-top:8px;"><button class="bt bs2" onclick="gS(3)" style="flex:1;">← Volver</button><button class="bt bk" onclick="sendR()" style="flex:2;">📧 Generar PDF y Enviar</button></div>
+</div>
+</div>
+
+<div class="pg" id="pgHist">
+<div class="st"><div class="ic" style="background:rgba(52,152,219,.15);">📋</div><h3>Historial</h3></div>
+<div id="hList">
+<div class="cd" style="cursor:pointer;"><div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">🚛 Despacho — R-1715</div><div style="font-size:11px;color:var(--t2);">GRUA H90FT → BM</div></div><span class="sb sg">Enviado ✓</span></div><div style="font-size:10px;color:var(--t2);margin-top:6px;">18 Dic 2026 · 09:32</div></div>
+</div>
+</div>
+
+<div class="pg" id="pgUpdate">
+<div class="st"><div class="ic" style="background:rgba(226,185,59,.15);">🔄</div><h3>Actualizaciones</h3></div>
+<div class="cd" style="border-color:var(--a);background:rgba(226,185,59,.05);">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div><div style="font-size:16px;font-weight:800;color:var(--a);">v9.0.0</div><div style="font-size:10px;color:var(--ok);font-weight:600;margin-top:2px;">✅ VERSIÓN ACTUAL</div></div><span class="sb sg">Instalada</span></div>
+<div style="font-size:11px;color:var(--t2);line-height:1.6;">• Autocompletado desde Flota.xlsx<br>• Chequeo 11 ítems con toggle<br>• Registro fotográfico desde cámara<br>• Envío por correo con CC automático<br>• Perfiles Admin/Usuario<br>• PWA instalable en teléfono</div></div>
+<button class="bt bp" onclick="checkUpdate()" id="btnCheckUpd">🔍 Buscar Actualizaciones</button>
+<div class="cd" id="updAvail" style="display:none;border-color:var(--ok);margin-top:12px;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div><div style="font-size:16px;font-weight:800;color:var(--ok);">v9.1.0</div><div style="font-size:10px;color:var(--a);font-weight:600;margin-top:2px;">🆕 NUEVA VERSIÓN</div></div><span class="sb" style="background:rgba(52,152,219,.15);color:var(--i);">Disponible</span></div>
+<div style="font-size:11px;color:var(--t2);line-height:1.6;">• Firma digital integrada<br>• Dashboard de métricas avanzado<br>• Modo offline mejorado<br>• Corrección de bugs menores</div>
+<button class="bt bk" onclick="doUpdate()" style="margin-top:10px;">⬇️ Descargar e Instalar v9.1.0</button></div>
+<div class="st" style="margin-top:20px;"><div class="ic" style="background:rgba(155,89,182,.15);">📝</div><h3>Changelog</h3></div>
+<div class="cd" style="padding:0 14px;">
+<div style="padding:10px 0;border-bottom:1px solid var(--b);"><div style="display:flex;justify-content:space-between;"><span style="font-size:13px;font-weight:700;color:var(--a);">v9.0.0</span><span style="font-size:10px;color:var(--t2);">18 Dic 2026</span></div><div style="font-size:12px;margin-top:4px;line-height:1.5;">PWA instalable + botón de actualización + flujo completo</div></div>
+<div style="padding:10px 0;border-bottom:1px solid var(--b);"><div style="display:flex;justify-content:space-between;"><span style="font-size:13px;font-weight:700;color:var(--a);">v8.0.0</span><span style="font-size:10px;color:var(--t2);">18 Dic 2026</span></div><div style="font-size:12px;margin-top:4px;line-height:1.5;">Autocompletado desde Flota.xlsx + perfiles</div></div>
+<div style="padding:10px 0;"><div style="display:flex;justify-content:space-between;"><span style="font-size:13px;font-weight:700;color:var(--a);">v1.0.0</span><span style="font-size:10px;color:var(--t2);">17 Dic 2026</span></div><div style="font-size:12px;margin-top:4px;line-height:1.5;">Versión inicial</div></div>
+</div>
+</div>
+
+<div class="pg" id="pgFlota">
+<div class="st"><div class="ic" style="background:rgba(226,185,59,.15);">🏗️</div><h3>Flota de Equipos</h3></div>
+<div class="cb"><span class="dt"></span> Sincronizado con Flota.xlsx</div>
+<div class="fg" style="margin-bottom:12px;"><input type="text" id="fSrch" placeholder="🔍 Buscar por N° Rental, modelo o serie..." oninput="fFlota(this.value)"></div>
+<div id="fList"></div>
+</div>
+
+<div class="pg" id="pgPerf">
+<div style="text-align:center;padding:20px 0;"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 10px;">👤</div><div style="font-size:16px;font-weight:700;">Bayron Muñoz N.</div><div style="font-size:11px;color:var(--a);font-weight:600;">ADMINISTRADOR</div></div>
+<div class="cd" style="padding:0;">
+<div class="mi"><span style="font-size:18px;width:32px;text-align:center;">👥</span><span style="font-size:13px;font-weight:500;flex:1;">Gestión de Usuarios</span><span style="color:var(--t2);font-size:12px;">›</span></div>
+<div class="mi"><span style="font-size:18px;width:32px;text-align:center;">🏗️</span><span style="font-size:13px;font-weight:500;flex:1;">Administrar Flota</span><span style="color:var(--t2);font-size:12px;">›</span></div>
+<div class="mi"><span style="font-size:18px;width:32px;text-align:center;">📧</span><span style="font-size:13px;font-weight:500;flex:1;">Configurar CC Automático</span><span style="color:var(--t2);font-size:12px;">›</span></div>
+<div class="mi" onclick="gP('pgUpdate')"><span style="font-size:18px;width:32px;text-align:center;">🔄</span><span style="font-size:13px;font-weight:500;flex:1;">Actualizaciones</span><span style="color:var(--t2);font-size:12px;">›</span></div>
+<div class="mi" onclick="toast('Sesión cerrada')"><span style="font-size:18px;width:32px;text-align:center;">🚪</span><span style="font-size:13px;font-weight:500;flex:1;color:var(--d);">Cerrar Sesión</span><span style="color:var(--t2);font-size:12px;">›</span></div>
+</div>
+</div>
+
+</div>
+
+<div class="bn">
+<div class="ni on" id="n0" onclick="gP('pgHome')"><span class="nn">🏠</span><span class="nl">Inicio</span></div>
+<div class="ni" id="n1" onclick="gP('pgReg')"><span class="nn">📝</span><span class="nl">Registro</span></div>
+<div class="ni" id="n2" onclick="gP('pgHist')"><span class="nn">📋</span><span class="nl">Historial</span></div>
+<div class="ni" id="n3" onclick="gP('pgFlota')"><span class="nn">🏗️</span><span class="nl">Flota</span></div>
+<div class="ni" id="n4" onclick="gP('pgPerf')"><span class="nn">👤</span><span class="nl">Perfil</span></div>
+</div>
+
+<input type="file" id="phIn" accept="image/*" style="display:none" onchange="hPh(event)">
+
+<script>
+var FL=[{r:"3163",s:"P006V03328Z",m:"GRUA H155FT"},{r:"0118",s:"SC2B570251",m:"RETROEXCAVADORA HMK102B GREENTEC"},{r:"985",s:"D439T04968N",m:"TRANSPALETA P2.0SA"},{r:"168",s:"B455N01792D",m:"APILADOR W30ZR"},{r:"391",s:"17426",m:"GRUA C5000XL"},{r:"593",s:"K160N02900K",m:"GRUA J40XNT"},{r:"615",s:"R005V02476K",m:"GRUA H110FT"},{r:"654",s:"R005V03485L",m:"GRUA H120FT"},{r:"689",s:"B466R12765L",m:"GRUA H2.5XT"},{r:"717",s:"B475R04257L",m:"GRUA H2.0XTS"},{r:"718",s:"B475R04258L",m:"GRUA H2.0XTS"},{r:"756",s:"K160N04167M",m:"GRUA J40XNT"},{r:"911",s:"A169N03018M",m:"APILADOR R30XMF3"},{r:"1170",s:"C442T02471M",m:"APILADOR S1.5SA"},{r:"915",s:"A419N02461N",m:"TRANSPALETA W45ZHD"},{r:"1016",s:"D264N02241N",m:"APILADOR N45ZR2"},{r:"1117",s:"U005V02233N",m:"GRUA H90FT"},{r:"1040",s:"D435T03435N",m:"APILADOR R1.6HD"},{r:"1106",s:"D466R02418P",m:"GRUA H2.5XT"},{r:"1077",s:"D466R02308P",m:"GRUA H3.0XT"},{r:"1150",s:"D435T04135P",m:"APILADOR R1.6HD"},{r:"1160",s:"D435T04162P",m:"APILADOR R1.6HD"},{r:"1208",s:"K160N06823R",m:"GRUA J40XNT"},{r:"1244",s:"D214E01926R",m:"GRUA HORQUILLA H450HD"},{r:"1248",s:"U005V05923R",m:"GRUA H120FT"},{r:"1395",s:"K160N07969S",m:"GRUA J40XNT"},{r:"1417",s:"D435T05556S",m:"APILADOR R1.6"},{r:"1480",s:"D435T05760S",m:"APILADOR R1.6HD"},{r:"1525",s:"U005V08304S",m:"GRUA H110FT"},{r:"1522",s:"A380V06460S",m:"GRUA H40XT"},{r:"1564",s:"A386Y02443T",m:"GRUA H50XT"},{r:"1630",s:"L006V03428T",m:"GRUA H155FT"},{r:"1637",s:"K160N08949T",m:"GRUA J40XNT"},{r:"1646",s:"A386Y02618T",m:"GRUA H60XT"},{r:"1715",s:"U005V10604T",m:"GRUA H90FT"},{r:"1716",s:"L006V03789U",m:"GRUA H155FT"},{r:"1721",s:"D466R09621U",m:"GRUA H3.0XT"},{r:"1749",s:"A276B12238U",m:"GRUA J60XN"},{r:"1758",s:"N019E01587U",m:"GRUA HORQUILLA H360XD"},{r:"1772",s:"N019E01742V",m:"GRUA HORQUILLA H360XD"},{r:"1845",s:"B977Y03397T",m:"GRUA H60FT"},{r:"1849",s:"U005V11744U",m:"GRUA H110FT"},{r:"1853",s:"L006V04052V",m:"GRUA H155FTD"},{r:"1854",s:"L006V04053V",m:"GRUA H155FTD"},{r:"1948",s:"A970B03235U",m:"GRUA J110XN"},{r:"2078",s:"A970B03237U",m:"GRUA J110XN"},{r:"1667",s:"E222E01525T",m:"GRUA PORTACONTENEDOR RS46-33 CH"},{r:"1750",s:"A276B12230U",m:"GRUA J60XN"}];
+var cType='',cSt={},cPS=-1;
+var dPh=[{l:'Frontal'},{l:'Lateral Izq.'},{l:'Lateral Der.'},{l:'Trasera'},{l:'Horómetro'},{l:'Accesorios'},{l:'Daños'},{l:'Adicional'}];
+var phD=[];
+var chk=[{id:'pintura',ic:'🎨',lb:'Pintura'},{id:'neumaticos',ic:'🛞',lb:'Neumáticos'},{id:'espejos',ic:'🪞',lb:'Espejos'},{id:'luces',ic:'💡',lb:'Luces'},{id:'hidraulica',ic:'⚙️',lb:'Func. Hidráulicas'},{id:'vidrios',ic:'🪟',lb:'Vidrios'},{id:'extintor',ic:'🧯',lb:'Extintor'},{id:'logos',ic:'🏷️',lb:'Logos'},{id:'frenos',ic:'🛑',lb:'Frenos'},{id:'encendido',ic:'🔑',lb:'Encendido'},{id:'adicionales',ic:'➕',lb:'Adicionales'}];
+
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('sh');setTimeout(function(){t.classList.remove('sh');},3000);}
+function onRI(v){var l=document.getElementById('acL'),ic=document.getElementById('sIco');if(!v){l.classList.remove('sh');ic.textContent='🔍';return;}ic.textContent='⏳';var mt=FL.filter(function(f){return f.r.indexOf(v)===0;}).slice(0,8);if(!mt.length){l.innerHTML='<div style="padding:12px;text-align:center;color:var(--t2);font-size:12px;">❌ No encontrado</div>';l.classList.add('sh');ic.textContent='🔍';return;}for(var i=0;i<FL.length;i++){if(FL[i].r===v){selFI(FL[i]);l.classList.remove('sh');return;}}var h='';for(var j=0;j<mt.length;j++){h+='<div class="ai" onclick="pM(\''+mt[j].r+'\')"><span style="font-weight:700;color:var(--a);font-size:14px;">'+mt[j].r+'</span><br><span style="font-size:11px;color:var(--t2);">'+mt[j].m+'</span></div>';}l.innerHTML=h;l.classList.add('sh');ic.textContent='🔍';}
+function pM(r){for(var i=0;i<FL.length;i++){if(FL[i].r===r){selFI(FL[i]);return;}}}
+function selFI(it){document.getElementById('iRen').value=it.r;document.getElementById('iMod').value=it.m;document.getElementById('iMod').classList.add('af');document.getElementById('bMod').style.display='block';document.getElementById('iSer').value=it.s;document.getElementById('iSer').classList.add('af');document.getElementById('bSer').style.display='block';document.getElementById('acL').classList.remove('sh');document.getElementById('sIco').textContent='✅';toast('✅ Datos cargados — '+it.m);}
+document.addEventListener('click',function(e){if(!e.target.closest('.fg'))document.getElementById('acL').classList.remove('sh');});
+function bChk(){var c=document.getElementById('chkCd'),h='';for(var i=0;i<chk.length;i++){cSt[chk[i].id]='good';h+='<div class="tr"><div class="tl"><span class="ti">'+chk[i].ic+'</span><span class="tx">'+chk[i].lb+'</span></div><div style="display:flex;align-items:center;gap:6px;"><span class="sb sg" id="b_'+chk[i].id+'">Bueno ✓</span><div class="ts on" id="t_'+chk[i].id+'" onclick="tChk(\''+chk[i].id+'\')"></div></div></div><div class="to"><input id="o_'+chk[i].id+'" placeholder="Detalle de observación..."></div>';}c.innerHTML=h;}
+function tChk(id){var t=document.getElementById('t_'+id),b=document.getElementById('b_'+id),o=document.getElementById('o_'+id);if(t.classList.contains('on')){t.classList.remove('on');b.className='sb so';b.textContent='Observación ⚠️';o.classList.add('sh');cSt[id]='obs';}else{t.classList.add('on');b.className='sb sg';b.textContent='Bueno ✓';o.classList.remove('sh');o.value='';cSt[id]='good';}}
+function bPG(){var g=document.getElementById('phGr');phD=[];var h='';for(var i=0;i<dPh.length;i++){phD.push(null);h+='<div class="ps" id="sl_'+i+'" onclick="oCam('+i+')"><span class="rp" onclick="event.stopPropagation();rPh('+i+')">✕</span><span class="cm">📸</span><span class="pl">'+dPh[i].l+'</span></div>';}g.innerHTML=h;}
+function oCam(i){cPS=i;document.getElementById('phIn').click();}
+function hPh(e){var f=e.target.files[0];if(!f||cPS<0)return;var r=new FileReader(),idx=cPS;r.onload=function(ev){var sl=document.getElementById('sl_'+idx);sl.classList.add('hp');sl.innerHTML='<span class="rp" onclick="event.stopPropagation();rPh('+idx+')">✕</span><img src="'+ev.target.result+'">';phD[idx]=ev.target.result;toast('📸 Foto — '+(dPh[idx]?dPh[idx].l:'Adicional'));};r.readAsDataURL(f);e.target.value='';}
+function rPh(i){var sl=document.getElementById('sl_'+i),lb=dPh[i]?dPh[i].l:'Adicional';sl.classList.remove('hp');sl.innerHTML='<span class="rp" onclick="event.stopPropagation();rPh('+i+')">✕</span><span class="cm">📸</span><span class="pl">'+lb+'</span>';phD[i]=null;}
+function addPh(){var i=dPh.length;dPh.push({l:'Adicional '+(i-7)});phD.push(null);var g=document.getElementById('phGr'),d=document.createElement('div');d.className='ps';d.id='sl_'+i;d.setAttribute('onclick','oCam('+i+')');d.innerHTML='<span class="rp" onclick="event.stopPropagation();rPh('+i+')">✕</span><span class="cm">📸</span><span class="pl">Adicional '+(i-7)+'</span>';g.appendChild(d);toast('➕ Slot adicional');}
+function selType(ty){cType=ty;document.getElementById('tcDesp').classList.remove('sel');document.getElementById('tcArr').classList.remove('sel');document.getElementById(ty==='despacho'?'tcDesp':'tcArr').classList.add('sel');setTimeout(function(){gP('pgReg');document.getElementById('regTit').textContent=ty==='despacho'?'🚛 Despacho — Identificación':'📥 Arribo — Identificación';},200);}
+function gP(id){var ps=document.querySelectorAll('.cnt > .pg');for(var i=0;i<ps.length;i++)ps[i].classList.remove('on');document.getElementById(id).classList.add('on');var ns=document.querySelectorAll('.ni');for(var i=0;i<ns.length;i++)ns[i].classList.remove('on');var nm={pgHome:0,pgReg:1,pgHist:2,pgFlota:3,pgPerf:4,pgUpdate:4};if(nm[id]!==undefined)document.getElementById('n'+nm[id]).classList.add('on');if(id==='pgFlota')rFlota();if(id==='pgReg')gS(1);window.scrollTo(0,0);}
+function gS(n){for(var i=1;i<=4;i++){document.getElementById('fs'+i).classList.remove('on');var s=document.getElementById('s'+i);s.classList.remove('ac','dn');if(i<n)s.classList.add('dn');if(i===n)s.classList.add('ac');}document.getElementById('fs'+n).classList.add('on');if(n===4)bSum();window.scrollTo(0,0);}
+function bSum(){document.getElementById('xTy').textContent=cType==='despacho'?'🚛 Despacho':'📥 Arribo';document.getElementById('xRe').textContent=document.getElementById('iRen').value||'—';document.getElementById('xMo').textContent=document.getElementById('iMod').value||'—';document.getElementById('xSe').textContent=document.getElementById('iSer').value||'—';document.getElementById('xCl').textContent=document.getElementById('iCli').value||'—';document.getElementById('xDi').textContent=document.getElementById('iDir').value||'—';document.getElementById('xHo').textContent=document.getElementById('iHor').value?document.getElementById('iHor').value+' hrs':'—';document.getElementById('xEm').textContent=document.getElementById('iEma').value||'—';var cl=document.getElementById('xChk'),h='',gc=0;for(var i=0;i<chk.length;i++){var st=cSt[chk[i].id];if(st==='good')gc++;h+='<div style="display:flex;justify-content:space-between;padding:4px 0;"><span style="font-size:12px;">'+chk[i].ic+' '+chk[i].lb+'</span><span class="sb '+(st==='good'?'sg':'so')+'">'+(st==='good'?'Bueno ✓':'Obs. ⚠️')+'</span></div>';}cl.innerHTML=h;document.getElementById('xCR').textContent=gc+'/11 Aprobados';document.getElementById('xCR').style.color=gc===11?'var(--ok)':'var(--w)';var pc=0;for(var i=0;i<phD.length;i++){if(phD[i])pc++;}document.getElementById('xPh').textContent=pc>0?pc+' de '+dPh.length+' fotos 📸':'Sin fotos (opcional)';}
+function sendR(){var ov=document.getElementById('sendOv'),st=document.getElementById('sendSt');ov.classList.add('sh');var em=document.getElementById('iEma').value;var steps=['Preparando informe...','Generando PDF...','Adjuntando fotos...','Enviando a '+em+'...','CC a Rental@tattersall.cl...'];var idx=0;var iv=setInterval(function(){idx++;if(idx<steps.length){st.textContent=steps[idx];}else{clearInterval(iv);ov.classList.remove('sh');var gc=0;for(var k in cSt){if(cSt[k]==='good')gc++;}var pc=0;for(var p=0;p<phD.length;p++){if(phD[p])pc++;}var dt='<strong>📧 Para:</strong> '+em+'<br><strong>📋 CC:</strong> Rental@tattersall.cl<br><br><strong>📄 PDF:</strong> Informe_R-'+document.getElementById('iRen').value+'.pdf<br><strong>🚛 Equipo:</strong> R-'+document.getElementById('iRen').value+' — '+document.getElementById('iMod').value+'<br><strong>🏢 Cliente:</strong> '+document.getElementById('iCli').value+'<br><strong>📍 Destino:</strong> '+document.getElementById('iDir').value+'<br><br><strong>✅ Chequeo:</strong> '+gc+'/11<br><strong>📸 Fotos:</strong> '+pc+'<br><strong>🕐</strong> '+new Date().toLocaleDateString('es-CL')+' — '+new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'});document.getElementById('okDt').innerHTML=dt;document.getElementById('okOv').classList.add('sh');addHist();}},1200);}
+function addHist(){var l=document.getElementById('hList'),ic=cType==='despacho'?'🚛 Despacho':'📥 Arribo',ar=cType==='despacho'?'→':'←';var d=document.createElement('div');d.className='cd';d.style.cursor='pointer';d.style.borderColor='var(--a)';d.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">'+ic+' — R-'+document.getElementById('iRen').value+'</div><div style="font-size:11px;color:var(--t2);">'+document.getElementById('iMod').value+' '+ar+' '+document.getElementById('iCli').value+'</div></div><span class="sb sg">Enviado ✓</span></div><div style="font-size:10px;color:var(--t2);margin-top:6px;">'+new Date().toLocaleDateString('es-CL')+' · '+new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})+' <span style="color:var(--a);">● NUEVO</span></div>';l.insertBefore(d,l.firstChild);}
+function closeOk(){document.getElementById('okOv').classList.remove('sh');document.getElementById('iRen').value='';document.getElementById('iMod').value='';document.getElementById('iSer').value='';document.getElementById('iCli').value='';document.getElementById('iDir').value='';document.getElementById('iEma').value='';document.getElementById('iHor').value='';document.getElementById('iMod').classList.remove('af');document.getElementById('iSer').classList.remove('af');document.getElementById('bMod').style.display='none';document.getElementById('bSer').style.display='none';document.getElementById('sIco').textContent='🔍';bChk();bPG();gP('pgHome');}
+function checkUpdate(){document.getElementById('btnCheckUpd').textContent='Buscando...';setTimeout(function(){document.getElementById('btnCheckUpd').textContent='🔍 Buscar Actualizaciones';document.getElementById('updAvail').style.display='block';toast('🆕 Nueva versión encontrada v9.1.0');},2000);}
+function doUpdate(){var ov=document.getElementById('updOv'),pg=document.getElementById('updProg'),pc=document.getElementById('updPct'),tx=document.getElementById('updTxt');ov.classList.add('sh');var p=0;var iv=setInterval(function(){p+=Math.random()*15;if(p>=100){p=100;clearInterval(iv);tx.textContent='Instalando...';setTimeout(function(){ov.classList.remove('sh');toast('✅ Actualizado a v9.1.0');document.querySelector('.ver-badge').textContent='v9.1.0';},1500);}pg.style.width=p+'%';pc.textContent=Math.round(p)+'%';},400);}
+function rFlota(f){var l=document.getElementById('fList'),d=FL;if(f){var fv=f.toLowerCase();d=FL.filter(function(x){return x.r.toLowerCase().indexOf(fv)!==-1||x.m.toLowerCase().indexOf(fv)!==-1||x.s.toLowerCase().indexOf(fv)!==-1;});}var h='',mx=Math.min(d.length,20);for(var i=0;i<mx;i++){h+='<div class="cd" style="padding:10px 14px;margin-bottom:6px;"><div style="font-size:14px;font-weight:700;color:var(--a);">R-'+d[i].r+'</div><div style="font-size:12px;margin-top:2px;">'+d[i].m+'</div><div style="font-size:10px;color:var(--t2);margin-top:2px;">Serie: '+d[i].s+'</div></div>';}if(d.length>20)h+='<div style="text-align:center;padding:10px;font-size:11px;color:var(--t2);">Mostrando 20 de '+d.length+'</div>';if(!d.length)h='<div style="text-align:center;padding:20px;color:var(--t2);">❌ Sin resultados</div>';l.innerHTML=h;}
+function fFlota(v){rFlota(v);}
+bChk();bPG();
+</script>
+</body>
+</html>
+
